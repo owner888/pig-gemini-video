@@ -1,0 +1,15 @@
+# Changelog
+
+What changed, newest first, in pig's format: `## Unreleased` while working, `## [x.y.z] - YYYY-MM-DD`
+at release. The version lives in the git tag only.
+
+## Unreleased
+
+### New Features
+
+- **A package of its own** — video understanding is no longer bundled with pig: `pig install git:github.com/owner888/pig-gemini-video`. Same `analyze_video` tool, `/gemini-video` command and `geminiVideo.*` settings; `disabledExtensions: ["pig-gemini-video"]` carries over. `pig update` removes the old bundled copy.
+
+### Changed
+
+- The Antigravity route needs the `pig-antigravity` package, which is no longer bundled with pig either. Without it `auto` goes straight to the Gemini API key, and `geminiVideo.via: antigravity` says which package to install.
+- On the Antigravity route the request identifies as the Antigravity CLI that package identifies as (1.4.0 today, `ANTIGRAVITY_USER_AGENT` overrides it), instead of a copy kept here that had stayed on 1.1.23.
