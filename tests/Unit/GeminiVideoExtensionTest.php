@@ -371,7 +371,7 @@ final class GeminiVideoExtensionTest extends TestCase
         $dir = $this->dir;
         Closure::bind(function () use ($auth, $ui, $dir): void {
             $this->cwd = $dir;
-            $this->store = null;
+            $this->sessionManager = null;
             $this->model = null;
             $this->ui = $ui ?? new NoUi();
             $this->hasUi = $ui !== null;
