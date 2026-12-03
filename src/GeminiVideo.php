@@ -347,13 +347,6 @@ final class GeminiVideo
                 return $key;
             }
 
-            $known = $ctx->modelRegistry->find('google', $this->option('PIG_GEMINI_VIDEO_MODEL', 'model', self::DEFAULT_MODEL));
-            if ($known !== null) {
-                $key = $ctx->apiKey($known);
-                if (is_string($key) && $key !== '') {
-                    return $key;
-                }
-            }
         } catch (Throwable) {
             // Google not set up in pig is not an error; the environment may have a key.
         }

@@ -11,7 +11,6 @@ use Pig\Async\Loop;
 use Pig\CodingAgent\Auth;
 use Pig\CodingAgent\Extensions\ExtensionLoader;
 use Pig\CodingAgent\Extensions\ExtensionContext;
-use Pig\CodingAgent\Extensions\ExtensionState;
 use Pig\CodingAgent\Extensions\ExtensionUi;
 use Pig\CodingAgent\Extensions\NoUi;
 use Pig\CodingAgent\ModelRegistry;
@@ -378,7 +377,6 @@ final class GeminiVideoExtensionTest extends TestCase
             $this->hasUi = $ui !== null;
             $this->signal = null;
             $this->session = null;
-            $this->state = new ExtensionState();
             $this->modelRegistry = new ModelRegistry($auth);
         }, $ctx, ExtensionContext::class)();
 
