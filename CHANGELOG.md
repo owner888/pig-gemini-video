@@ -3,7 +3,9 @@
 What changed, newest first, in pig's format: `## Unreleased` while working, `## [x.y.z] - YYYY-MM-DD`
 at release. The version lives in the git tag only.
 
-## Unreleased
+## [0.1.1] - 2026-12-04
+
+Requires pig 2.0.65 or newer.
 
 ### Changed
 
