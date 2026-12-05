@@ -7,6 +7,7 @@ at release. The version lives in the git tag only.
 
 ### Changed
 
+- Use the current upstream tool callback order (`id, params, signal, onUpdate, ctx`); tool behavior is unchanged.
 - Use upstream-compatible command registration options; requires the matching pig checkout after 2.0.67.
 - Use the upstream-compatible `sendMessage(message, options)` shape for the video analysis result. Requires the matching pig checkout after 2.0.67.
 

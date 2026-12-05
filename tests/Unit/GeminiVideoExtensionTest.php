@@ -318,7 +318,7 @@ final class GeminiVideoExtensionTest extends TestCase
         $tool = array_values(array_filter($api->tools(), static fn ($t): bool => $t->name === 'analyze_video'))[0] ?? null;
         $this->assertNotNull($tool);
 
-        $result = Async::run(fn () => ($tool->execute)('id', ['path' => 'small.mp4'], null, $this->signedIn(), null));
+        $result = Async::run(fn () => ($tool->execute)('id', ['path' => 'small.mp4'], null, null, $this->signedIn()));
         $this->assertSame('antigravity', $result->details['route']);
         $this->assertStringContainsString(GeminiVideo::DEFAULT_PROMPT, $result->content[0]->text);
 

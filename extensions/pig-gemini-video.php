@@ -61,7 +61,7 @@ return static function (ExtensionApi $pig): void {
             ],
             'required' => ['path'],
         ],
-        execute: static function (string $id, array $params, ?Closure $onUpdate, ExtensionContext $ctx, ?AbortSignal $signal) use ($video): AgentToolResult {
+        execute: static function (string $id, array $params, ?AbortSignal $signal, ?Closure $onUpdate, ExtensionContext $ctx) use ($video): AgentToolResult {
             $path = trim((string) ($params['path'] ?? ''));
             if ($path === '') {
                 throw new InvalidArgumentException('path must not be empty');
