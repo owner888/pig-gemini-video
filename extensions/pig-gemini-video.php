@@ -81,9 +81,7 @@ return static function (ExtensionApi $pig): void {
         },
     ));
 
-    $pig->registerCommand(
-        'gemini-video',
-        static function (string $args, ExtensionContext $ctx) use ($pig, $video): void {
+    $pig->registerCommand('gemini-video', ['handler' => static function (string $args, ExtensionContext $ctx) use ($pig, $video): void {
             $parts = preg_split('/\s+/', trim($args), 2) ?: [];
             $path = trim($parts[0] ?? '', "'\"");
             $prompt = trim($parts[1] ?? '') ?: GeminiVideo::DEFAULT_PROMPT;
@@ -109,14 +107,11 @@ return static function (ExtensionApi $pig): void {
 
             // Into the conversation and on screen, so the model can see it and talk about it next —
             // but not a turn of its own: the person asked to watch, not to be answered.
-            $pig->sendMessage(
-                'gemini-video',
-                '🎬 Gemini (' . ($result['route'] === 'antigravity' ? 'antigravity · ' : '') . "{$result['model']}) on " . basename($path) . ":\n\n{$result['text']}",
-                display: true,
-                details: ['path' => $path, 'prompt' => $prompt, 'model' => $result['model'], 'route' => $result['route']],
-                triggerTurn: false,
-            );
-        },
-        'Have Gemini watch a video and put its answer in the conversation (/gemini-video <path> [prompt])',
-    );
+            $pig->sendMessage([
+                'customType' => 'gemini-video',
+                'content' => '🎬 Gemini (' . ($result['route'] === 'antigravity' ? 'antigravity · ' : '') . "{$result['model']}) on " . basename($path) . ":\n\n{$result['text']}",
+                'display' => true,
+                'details' => ['path' => $path, 'prompt' => $prompt, 'model' => $result['model'], 'route' => $result['route']],
+            ], ['triggerTurn' => false]);
+        }, 'description' => 'Have Gemini watch a video and put its answer in the conversation (/gemini-video <path> [prompt])']);
 };

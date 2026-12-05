@@ -3,6 +3,13 @@
 What changed, newest first, in pig's format: `## Unreleased` while working, `## [x.y.z] - YYYY-MM-DD`
 at release. The version lives in the git tag only.
 
+## Unreleased
+
+### Changed
+
+- Use upstream-compatible command registration options; requires the matching pig checkout after 2.0.67.
+- Use the upstream-compatible `sendMessage(message, options)` shape for the video analysis result. Requires the matching pig checkout after 2.0.67.
+
 ## [0.1.1] - 2026-12-04
 
 Requires pig 2.0.65 or newer.

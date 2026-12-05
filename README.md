@@ -10,7 +10,7 @@ Video understanding for the [pig](https://github.com/owner888/pig) coding agent,
 pig install git:github.com/owner888/pig-gemini-video
 ```
 
-No Composer dependencies. Video understanding was bundled with pig until it became this package. `pig update` removes the old bundled copy and prints the install line above; your `geminiVideo.*` settings and `disabledExtensions: ["pig-gemini-video"]` carry over.
+No Composer dependencies. This checkout requires the upstream message-object and registration-options APIs in pig after 2.0.67. Video understanding was bundled with pig until it became this package. `pig update` removes the old bundled copy and prints the install line above; your `geminiVideo.*` settings and `disabledExtensions: ["pig-gemini-video"]` carry over.
 
 ## What it adds
 
