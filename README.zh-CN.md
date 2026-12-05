@@ -10,7 +10,7 @@
 pig install git:github.com/owner888/pig-gemini-video
 ```
 
-没有 Composer 依赖。本工作区需要 pig 2.0.67 之后的上游消息对象与注册选项 API。视频理解原先随 pig 自带，现在是这个包。`pig update` 会删掉旧的自带副本并打印上面这行安装命令；已有的 `geminiVideo.*` 设置和 `disabledExtensions: ["pig-gemini-video"]` 继续有效。
+没有 Composer 依赖。需要 pig 2.0.68 或更新版本的上游消息对象、注册选项与工具回调 API。视频理解原先随 pig 自带，现在是这个包。`pig update` 会删掉旧的自带副本并打印上面这行安装命令；已有的 `geminiVideo.*` 设置和 `disabledExtensions: ["pig-gemini-video"]` 继续有效。
 
 ## 它带来什么
 
